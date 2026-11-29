@@ -1,33 +1,162 @@
+
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
 
-<h2>Tambah Mahasiswa</h2>
+<style>
+    .form-container {
+        max-width: 650px;
+        margin: 20px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
 
-<?php if (session()->getFlashdata('error')): ?>
-    <p><?= esc(session()->getFlashdata('error')) ?></p>
-<?php endif; ?>
+    .form-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
 
-<form action="<?= site_url('mahasiswa/store') ?>" method="post">
-    <?= csrf_field() ?>
+    .icon-tambah {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        background: linear-gradient(135deg, #24588b, #173b65);
+        color: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(23,59,101,0.2);
+    }
 
-    <p>
-        <label>NIM</label><br>
-        <input type="text" name="nim" value="<?= esc(old('nim')) ?>" required>
-    </p>
+    .form-heading h2 {
+        margin: 0 0 7px;
+        color: #193b60;
+    }
 
-    <p>
-        <label>Nama</label><br>
-        <input type="text" name="nama" value="<?= esc(old('nama')) ?>" required>
-    </p>
+    .form-description {
+        color: #777;
+        margin: 0;
+        font-size: 14px;
+    }
 
-    <p>
-        <label>Program Studi</label><br>
-        <input type="text" name="prodi" value="<?= esc(old('prodi')) ?>" required>
-    </p>
+    .form-group {
+        margin-bottom: 20px;
+    }
 
-    <button type="submit">Simpan</button>
-    <a href="<?= site_url('mahasiswa') ?>">Batal</a>
-</form>
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-group input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        border: 1px solid #ced4da;
+        border-radius: 7px;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus {
+        border-color: #286090;
+        box-shadow: 0 0 5px rgba(40,96,144,0.2);
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .btn-simpan {
+        background: linear-gradient(135deg, #24588b, #173b65);
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-simpan:hover {
+        background: #102b49;
+        transform: translateY(-2px);
+    }
+
+    .btn-kembali {
+        background: #e9ecef;
+        color: #333;
+        text-decoration: none;
+        padding: 12px 22px;
+        border-radius: 7px;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .btn-kembali:hover {
+        background: #d6dce2;
+    }
+</style>
+
+<div class="form-container">
+
+    <div class="form-heading">
+        <div class="icon-tambah">＋</div>
+
+        <div>
+            <h2>Tambah Data Mahasiswa</h2>
+            <p class="form-description">
+                Silakan masukkan informasi mahasiswa pada formulir berikut.
+            </p>
+        </div>
+    </div>
+
+    <form action="<?= base_url('mahasiswa/store') ?>" method="post">
+        <?= csrf_field() ?>
+
+        <div class="form-group">
+            <label>NIM</label>
+            <input type="text" name="nim"
+                   placeholder="Masukkan NIM mahasiswa" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Mahasiswa</label>
+            <input type="text" name="nama"
+                   placeholder="Masukkan nama mahasiswa" required>
+        </div>
+
+        <div class="form-group">
+            <label>Program Studi</label>
+            <input type="text" name="prodi"
+                   placeholder="Masukkan program studi" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-simpan">
+                ✓ Simpan Data
+            </button>
+
+            <a href="<?= base_url('mahasiswa') ?>" class="btn-kembali">
+                ← Kembali
+            </a>
+        </div>
+
+    </form>
+
+</div>
 
 <?= $this->endSection() ?>
