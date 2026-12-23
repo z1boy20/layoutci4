@@ -1,11 +1,21 @@
+
 <?php
 
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->get('/', 'Home::index');
 
-$routes->get('/beranda', 'Home::index');
+// Beranda
+$routes->get('/', 'Home::index');
+$routes->get('beranda', 'Home::index');
+
+// Login dan Logout
+$routes->get('login', 'Auth::login');
+$routes->post('proses-login', 'Auth::prosesLogin');
+$routes->get('logout', 'Auth::logout');
+
+// Tentang
+$routes->get('tentang', 'Home::tentang');
 
 // CRUD Dosen
 $routes->get('dosen', 'Dosen::index');
@@ -23,13 +33,14 @@ $routes->get('mata-kuliah/edit/(:num)', 'MataKuliah::edit/$1');
 $routes->post('mata-kuliah/update/(:num)', 'MataKuliah::update/$1');
 $routes->post('mata-kuliah/delete/(:num)', 'MataKuliah::delete/$1');
 
-// Tentang
-$routes->get('/tentang', 'Home::tentang');
+// CRUD Mahasiswa (Dilindungi AuthFilter)
+$routes->group('mahasiswa', ['filter' => 'auth'], function($routes) {
 
-// CRUD Mahasiswa
-$routes->get('mahasiswa', 'Mahasiswa::index');
-$routes->get('mahasiswa/create', 'Mahasiswa::create');
-$routes->post('mahasiswa/store', 'Mahasiswa::store');
-$routes->get('mahasiswa/edit/(:num)', 'Mahasiswa::edit/$1');
-$routes->post('mahasiswa/update/(:num)', 'Mahasiswa::update/$1');
-$routes->post('mahasiswa/delete/(:num)', 'Mahasiswa::delete/$1');
+    $routes->get('/', 'Mahasiswa::index');
+    $routes->get('create', 'Mahasiswa::create');
+    $routes->post('store', 'Mahasiswa::store');
+    $routes->get('edit/(:num)', 'Mahasiswa::edit/$1');
+    $routes->post('update/(:num)', 'Mahasiswa::update/$1');
+    $routes->post('delete/(:num)', 'Mahasiswa::delete/$1');
+
+});

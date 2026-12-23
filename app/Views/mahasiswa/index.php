@@ -1,6 +1,4 @@
-
 <?= $this->extend('layouts/main') ?>
-
 <?= $this->section('content') ?>
 
 <style>
@@ -17,84 +15,83 @@
         font-size: 28px;
     }
 
-    /* Tombol Tambah Mahasiswa */
     .btn-tambah {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 22px;
-        background: linear-gradient(135deg, #24588b, #173b65);
-        color: white !important;
-        text-decoration: none !important;
-        font-size: 15px;
-        font-weight: bold;
-        border-radius: 8px;
-        box-shadow: 0 4px 10px rgba(23,59,101,0.2);
-        transition: all 0.3s ease;
-        margin-bottom: 22px;
+        display: inline-block;
+        background: #24588b;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-bottom: 20px;
+        font-weight: 600;
     }
 
     .btn-tambah:hover {
-        background: #102b49;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(23,59,101,0.3);
+        background: #173b65;
+        color: white;
     }
 
     .icon-plus {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 23px;
-        height: 23px;
-        background: rgba(255,255,255,0.2);
-        border-radius: 6px;
-        font-size: 20px;
+        font-size: 18px;
+        margin-right: 5px;
     }
 
-    /* Tabel Mahasiswa */
     .table-mahasiswa {
         width: 100%;
         border-collapse: collapse;
+        margin-top: 10px;
     }
 
-    .table-mahasiswa th {
-        background: #e9eff6;
-        color: #193b60;
-        padding: 13px;
+    .table-mahasiswa th,
+    .table-mahasiswa td {
+        padding: 13px 15px;
+        border-bottom: 1px solid #e5e7eb;
         text-align: left;
     }
 
-    .table-mahasiswa td {
-        padding: 13px;
-        border-bottom: 1px solid #e5e7eb;
+    .table-mahasiswa th {
+        background: #24588b;
+        color: white;
     }
 
-    .table-mahasiswa tr:hover td {
-        background: #f8fafc;
+    .table-mahasiswa tr:hover {
+        background: #f5f8fc;
     }
 
-    /* Tombol Aksi */
-    .btn-edit, .btn-hapus {
+    .btn-edit,
+    .btn-hapus {
         display: inline-block;
         padding: 7px 12px;
         border-radius: 5px;
         text-decoration: none;
-        color: white;
-        font-size: 13px;
         border: none;
         cursor: pointer;
+        font-size: 13px;
     }
 
     .btn-edit {
-        background: #e6a23c;
+        background: #ffc107;
+        color: #222;
     }
 
     .btn-hapus {
         background: #dc3545;
+        color: white;
     }
 
     .aksi-form {
         display: inline;
+    }
+
+    @media (max-width: 600px) {
+        .mahasiswa-container {
+            padding: 18px;
+            overflow-x: auto;
+        }
+
+        .table-mahasiswa {
+            min-width: 600px;
+        }
     }
 </style>
 
